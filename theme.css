@@ -1,0 +1,171 @@
+@custom-variant dark (&:is(.dark *));
+
+/* ── SIMPSONS THEME ─────────────────────────────────────────────────────────
+   Amarillo #FFD90F | Azul Springfield #1565C0 | Rojo Krusty #D32F2F
+   Naranja Bart #FF5722 | Negro contorno #1A0D00
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  --font-size: 16px;
+  --background: #1A3A7A;
+  --foreground: #FFD90F;
+  --card: #FFE033;
+  --card-foreground: #1A0D00;
+  --popover: #FFE033;
+  --popover-foreground: #1A0D00;
+  --primary: #FFD90F;
+  --primary-foreground: #1A0D00;
+  --secondary: #FF5722;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1E4D8C;
+  --muted-foreground: #A8C8E8;
+  --accent: #D32F2F;
+  --accent-foreground: #FFFFFF;
+  --destructive: #D32F2F;
+  --destructive-foreground: #FFFFFF;
+  --border: #1A0D00;
+  --input: #FFF8D6;
+  --input-background: #FFF8D6;
+  --switch-background: #1E4D8C;
+  --font-weight-medium: 700;
+  --font-weight-normal: 400;
+  --ring: #FFD90F;
+  --chart-1: #FFD90F;
+  --chart-2: #FF5722;
+  --chart-3: #D32F2F;
+  --chart-4: #64B5F6;
+  --chart-5: #66BB6A;
+  --radius: 0.875rem;
+  --sidebar: #0D2D6E;
+  --sidebar-foreground: #FFD90F;
+  --sidebar-primary: #FFD90F;
+  --sidebar-primary-foreground: #1A0D00;
+  --sidebar-accent: #1A3A7A;
+  --sidebar-accent-foreground: #FFD90F;
+  --sidebar-border: rgba(255,217,15,0.3);
+  --sidebar-ring: #FFD90F;
+}
+
+.dark {
+  --background: #1A3A7A;
+  --foreground: #FFD90F;
+  --card: #FFE033;
+  --card-foreground: #1A0D00;
+  --popover: #FFE033;
+  --popover-foreground: #1A0D00;
+  --primary: #FFD90F;
+  --primary-foreground: #1A0D00;
+  --secondary: #FF5722;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1E4D8C;
+  --muted-foreground: #A8C8E8;
+  --accent: #D32F2F;
+  --accent-foreground: #FFFFFF;
+  --destructive: #D32F2F;
+  --destructive-foreground: #FFFFFF;
+  --border: #1A0D00;
+  --input: #FFF8D6;
+  --ring: #FFD90F;
+  --font-weight-medium: 700;
+  --font-weight-normal: 400;
+  --chart-1: #FFD90F;
+  --chart-2: #FF5722;
+  --chart-3: #D32F2F;
+  --chart-4: #64B5F6;
+  --chart-5: #66BB6A;
+  --sidebar: #0D2D6E;
+  --sidebar-foreground: #FFD90F;
+  --sidebar-primary: #FFD90F;
+  --sidebar-primary-foreground: #1A0D00;
+  --sidebar-accent: #1A3A7A;
+  --sidebar-accent-foreground: #FFD90F;
+  --sidebar-border: rgba(255,217,15,0.3);
+  --sidebar-ring: #FFD90F;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: #1A3A7A;
+    color: #FFD90F;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  html { font-size: var(--font-size); }
+  h1 { font-size: var(--text-2xl); font-weight: 900; line-height: 1.2; font-family: 'Bangers', cursive; letter-spacing: 2px; }
+  h2 { font-size: var(--text-xl);  font-weight: 900; line-height: 1.3; font-family: 'Bangers', cursive; letter-spacing: 1px; }
+  h3 { font-size: var(--text-lg);  font-weight: 700; line-height: 1.4; }
+  h4 { font-size: var(--text-base);font-weight: 700; line-height: 1.5; }
+  label  { font-size: var(--text-base); font-weight: 600; }
+  button { font-size: var(--text-base); font-weight: 700; }
+  input  { font-size: var(--text-base); font-weight: 400; }
+}
+
+/* ── Simpsons cartoon card ───────────────────────────────────────────────── */
+.simpsons-card {
+  background-color: #FFE033;
+  border: 3px solid #1A0D00;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 #1A0D00;
+}
+
+/* ── Springfield button ──────────────────────────────────────────────────── */
+.springfield-btn {
+  background: #FF5722;
+  color: #FFFFFF;
+  font-weight: 900;
+  border: 3px solid #1A0D00;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #1A0D00;
+  font-family: 'Bangers', cursive;
+  letter-spacing: 1px;
+}
+.springfield-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #1A0D00; }
+
+/* ── Scrollbars ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #0D2D6E; }
+::-webkit-scrollbar-thumb { background: #FFD90F; border-radius: 3px; border: 1px solid #1A0D00; }

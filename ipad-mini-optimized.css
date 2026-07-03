@@ -1,0 +1,152 @@
+/* ============================================================
+   OPTIMIZACIÓN iPAD MINI 4 (768×1024) — SIMPSONS THEME
+   Safari iOS — Versión definitiva
+   ============================================================ */
+
+/* ── BASE ────────────────────────────────────────────────── */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  height: -webkit-fill-available;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-overflow-scrolling: touch;
+  min-height: -webkit-fill-available;
+}
+
+/* ── TOUCH — eliminar highlight y zoom accidental ─────────── */
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+input, textarea, select, [contenteditable], a {
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+/* ── INPUTS — evitar zoom en Safari iOS (mínimo 16px) ─────── */
+input,
+textarea,
+select {
+  font-size: 16px !important;
+  -webkit-appearance: none;
+}
+
+/* ── BOTONES — targets táctiles mínimo 44px ───────────────── */
+button {
+  min-height: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── SCROLL ───────────────────────────────────────────────── */
+.overflow-auto,
+.overflow-scroll,
+.overflow-y-auto,
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── SAFE AREAS (notch / home bar) ───────────────────────── */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ── SAFARI: fix viewport height ──────────────────────────── */
+@supports (-webkit-touch-callout: none) {
+  .min-h-screen, .h-screen {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* ── PERFORMANCE en animaciones ───────────────────────────── */
+[class*="animate-"],
+[class*="transition-"] {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* ── BLUR en Safari ───────────────────────────────────────── */
+.backdrop-blur-sm {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* ── iPad mini 4: ajustes de layout (768px) ───────────────── */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  /* El sidebar del admin empieza cerrado en iPad */
+  /* (se controla por JS, esto solo asegura el ancho) */
+
+  /* Grids de menú: 3 columnas en iPad */
+  .grid-cols-2.sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  /* Grids de stats: 2+2 en vez de 4 seguidas */
+  .grid-cols-2.lg\:grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Charts: una sola columna */
+  .grid-cols-1.lg\:grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+  .lg\:col-span-2 {
+    grid-column: span 1 !important;
+  }
+
+  /* Órdenes en cocina: 2 columnas */
+  [style*="minmax(270px"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ── Landscape en iPad mini ───────────────────────────────── */
+@media (orientation: landscape) and (min-width: 768px) and (max-width: 1024px) {
+  /* Menú: 4 columnas en landscape */
+  .grid-cols-2.sm\:grid-cols-3 {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+/* ── Animaciones bounce para Safari ──────────────────────── */
+@-webkit-keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+.animate-bounce {
+  -webkit-animation: bounce 1s infinite;
+  animation: bounce 1s infinite;
+}
+
+/* ── Sombras visibles en iOS ──────────────────────────────── */
+.shadow-xl {
+  -webkit-box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+}
+.shadow-2xl {
+  -webkit-box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+}
+
+/* ── Opacidades forzadas en iOS ───────────────────────────── */
+.bg-black\/40 { background-color: rgba(0,0,0,0.55) !important; }
+.bg-black\/60 { background-color: rgba(0,0,0,0.72) !important; }
+.bg-black\/70 { background-color: rgba(0,0,0,0.82) !important; }
